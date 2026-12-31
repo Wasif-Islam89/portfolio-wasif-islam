@@ -4,7 +4,7 @@ A modern, responsive personal portfolio built with **React 19** and **Vite**, sh
 
 ## Live Website
 
-- Portfolio: [portfoliowasifislam.netlify.app](https://portfoliowasifislam.netlify.app/)
+- Portfolio: [portfolio-wasifislam.vercel.app](https://portfolio-wasifislam.vercel.app/)
 
 ## About Me
 
@@ -72,6 +72,4 @@ wasifislam/
 
 - GitHub: [@Wasif-Islam89](https://github.com/Wasif-Islam89/)
 - LinkedIn: [Wasif Islam](https://www.linkedin.com/in/wasif-islam)
-- Instagram: [@code.withwasif](https://www.instagram.com/code.withwasif)
-- WhatsApp: [+92 304 9210972](https://wa.me/923049210972)
 - Email: [muhammadwasif.me@gmail.com](mailto:muhammadwasif.me@gmail.com)
