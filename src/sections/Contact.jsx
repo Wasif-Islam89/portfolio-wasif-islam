@@ -105,7 +105,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
-                    placeholder="John Doe"
+                    placeholder="Username"
                     value={formData.name}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.name)}
@@ -120,7 +120,7 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
-                    placeholder="john@example.com"
+                    placeholder="xyz@example.com"
                     value={formData.email}
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.email)}
