@@ -9,6 +9,8 @@
    --ghost:   #e0e7ff  (text)
 ═══════════════════════════════════════════ */
 
+@import url('https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap');
+
 /* ────────── RESET & ROOT ────────── */
 *,
 *::before,
@@ -418,10 +420,12 @@ img {
 }
 
 @keyframes cursorBlink {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0;
   }
@@ -522,11 +526,13 @@ img {
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.5;
     transform: scale(1.35);
@@ -538,6 +544,7 @@ img {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -585,10 +592,12 @@ img {
     opacity: 0;
     transform: translate3d(-140px, -36px, -420px) rotateY(-65deg) rotateZ(-4deg) scale(0.72);
   }
+
   55% {
     opacity: 1;
     transform: translate3d(18px, 6px, -60px) rotateY(14deg) rotateZ(1deg) scale(0.96);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
@@ -682,6 +691,7 @@ img {
     opacity: 1;
     transform: none;
   }
+
   .qv-train-grid.is-visible .qv-train-card {
     animation: none;
   }
@@ -1701,10 +1711,558 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.toast-notification {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(18, 18, 28, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+  animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-notification.success {
+  border-color: rgba(34, 197, 94, 0.4);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(34, 197, 94, 0.12);
+}
+
+.toast-notification.error {
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(239, 68, 68, 0.12);
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-notification.success .toast-icon {
+  color: #22c55e;
+}
+
+.toast-notification.error .toast-icon {
+  color: #ef4444;
+}
+
+.toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.toast-content strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.toast-content span {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.toast-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile par center bottom */
+@media (max-width: 640px) {
+  .toast-notification {
+    left: 16px;
+    right: 16px;
+    bottom: 76px;
+    min-width: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SPLASH SCREEN
+═══════════════════════════════════════════ */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--void);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
+}
+
+.splash-screen.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-poster {
+  position: relative;
+  /* ── Easy knobs ──
+     --word-size : size of the big PORTFOLIO text
+     --word-top  : how far down PORTFOLIO sits (bigger = lower / more central)
+     --sig-*     : position + size of the signature greeting on top of it */
+  --word-size: clamp(3.8rem, 21.5vw, 24rem);
+  --word-top: clamp(110px, 25vh, 250px);
+  --sig-size: clamp(2rem, calc(var(--word-size) * 0.25), 5.8rem);
+  --sig-left: clamp(8px, 2.5vw, 40px);
+  --sig-top: calc(var(--word-top) + var(--word-size) * 0.68);
+  width: 100%;
+  max-width: 1360px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(18px, 2.8vw, 34px) clamp(16px, 3.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ── Top Meta Bar ── */
+.splash-meta-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 1vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  opacity: 0;
+  animation: splashSlideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+}
+
+.splash-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.splash-logo-img {
+  height: clamp(22px, 3vw, 32px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.splash-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.splash-meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* ── Dominant PORTFOLIO Heading ── */
+.splash-word-stage {
+  position: absolute;
+  top: var(--word-top);
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(6px, 1vw, 16px) 12px;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  animation: splashStageScale 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 0.6vw, 10px);
+  font-family: 'Anton', var(--font-display), sans-serif;
+  font-size: var(--word-size);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transform: scale(1.05, 1.16);
+}
+
+.splash-letter {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(6, 182, 212, 0.42);
+  opacity: 0;
+  transform: translateY(28px) scale(0.92);
+  animation: splashLetterReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--char-index) * 65ms);
+}
+
+.splash-letter::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--cyan) 0%, var(--indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: splashLetterFill 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--char-index) * 75ms + 220ms);
+}
+
+/* ── Center-Right Profile PNG ── */
+.splash-portrait-wrap {
+  position: absolute;
+  bottom: clamp(14px, 3vh, 42px);
+  left: 50%;
+  transform: translate(-50%, 54px) scale(0.96);
+  width: min(500px, 84vw);
+  height: clamp(340px, 70vh, 650px);
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: splashPortraitRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+}
+
+.splash-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.splash-portrait-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 15, 0) 54%,
+    rgba(8, 8, 15, 0.72) 84%,
+    var(--void) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Bottom Row (Left Intro + Right Stats) ── */
+.splash-bottom-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.splash-intro-block {
+  max-width: 460px;
+}
+
+.splash-char-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.splash-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: splashCharIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--char-delay);
+}
+
+/* ── Signature greeting, written on top of PORTFOLIO ── */
+.splash-signature {
+  position: absolute;
+  z-index: 3;
+  left: var(--sig-left);
+  top: var(--sig-top);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Mr Dafoe', 'Brush Script MT', cursive;
+  font-weight: 400;
+  transform: rotate(-6deg);
+  transform-origin: left top;
+  pointer-events: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65), 0 0 28px rgba(6, 182, 212, 0.35);
+}
+
+.splash-sig-hello,
+.splash-sig-name {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
+  clip-path: inset(-25% 100% -25% -5%);
+  animation: splashSigWrite 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.splash-sig-hello {
+  font-size: calc(var(--sig-size) * 0.46);
+  color: var(--cyan);
+  margin-left: 0.4em;
+  animation-delay: 1.3s;
+}
+
+.splash-sig-name {
+  font-size: var(--sig-size);
+  color: var(--ghost);
+  margin-top: calc(var(--sig-size) * -0.08);
+  padding-right: 0.2em;
+  animation-duration: 1.6s;
+  animation-delay: 2s;
+}
+
+.splash-role {
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 1.15vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+}
+
+/* ── Right-Side Stats ── */
+.splash-stats-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 220px;
+}
+
+.splash-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateX(22px);
+  animation: splashStatIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--stat-delay);
+}
+
+.splash-stat-num {
+  font-family: 'Anton', var(--font-display), sans-serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  min-width: 68px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.splash-stat-text {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── Splash Keyframes ── */
+@keyframes splashStageScale {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes splashSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLetterReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashLetterFill {
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes splashPortraitRise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 54px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes splashSigWrite {
+  to {
+    clip-path: inset(-25% -8% -25% -5%);
+  }
+}
+
+@keyframes splashCharIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashStatIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Splash Responsive ── */
+@media (max-width: 900px) {
+  .splash-poster {
+    --word-size: clamp(3rem, 19.5vw, 7.8rem);
+    --word-top: clamp(92px, 16vh, 150px);
+    --sig-size: clamp(1.9rem, 7.5vw, 3.6rem);
+    --sig-left: 16px;
+  }
+
+  .splash-word {
+    transform: scale(1.02, 1.14);
+  }
+
+  .splash-portrait-wrap {
+    left: 50%;
+    bottom: clamp(115px, 17vh, 165px);
+    width: min(350px, 84vw);
+    height: clamp(230px, 44vh, 380px);
+  }
+
+  .splash-signature {
+    top: auto;
+    bottom: clamp(102px, 16vh, 145px);
+  }
+
+  .splash-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .splash-stats-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .splash-poster {
+    padding: 16px 14px 20px;
+    --word-size: clamp(2.45rem, 18.2vw, 3.9rem);
+    --word-top: clamp(78px, 14vh, 118px);
+    --sig-size: clamp(1.65rem, 8.5vw, 2.35rem);
+    --sig-left: 14px;
+  }
+
+  .splash-meta-bar {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .splash-word {
+    transform: scaleY(1.12);
+  }
+
+  .splash-portrait-wrap {
+    bottom: clamp(128px, 19vh, 170px);
+    height: clamp(195px, 38vh, 275px);
+  }
+
+  .splash-signature {
+    bottom: clamp(112px, 18vh, 150px);
+  }
+
+  .splash-stat-num {
+    min-width: auto;
+    font-size: 1.55rem;
+  }
+
+  .splash-stat-text {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen {
+    display: none;
   }
 }

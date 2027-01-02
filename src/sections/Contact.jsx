@@ -1,16 +1,8 @@
-import { useState } from 'react';
-import { Send } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Send, CheckCircle2, AlertCircle, X } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 
-const CONTACT_EMAIL = 'wasifdev4@gmail.com';
-
-const SERVICE_LABELS = {
-  fullstack: 'Full Stack (MERN) Application',
-  react: 'React Web Application',
-  tailwind: 'Responsive UI & Tailwind',
-  backend: 'Node.js, Express & MongoDB API',
-  other: 'Other / Consultation',
-};
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const INITIAL_FORM = {
   name: '',
@@ -24,6 +16,14 @@ export default function Contact() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Toast 4 seconds baad khud gayab ho jayega
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), 4000);
+    return () => clearTimeout(timer);
+  }, [feedback]);
 
   const validate = (values) => {
     const nextErrors = {};
@@ -51,7 +51,7 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate(formData);
     if (Object.keys(validationErrors).length > 0) {
@@ -63,26 +63,42 @@ export default function Contact() {
       return;
     }
 
-    const serviceLabel = SERVICE_LABELS[formData.service] || formData.service;
-    const mailSubject = `[Portfolio] ${formData.subject.trim()} (${serviceLabel})`;
-    const mailBody = [
-      `Name: ${formData.name.trim()}`,
-      `Email: ${formData.email.trim()}`,
-      `Service: ${serviceLabel}`,
-      '',
-      formData.message.trim(),
-    ].join('\n');
+    setIsSubmitting(true);
+    setFeedback(null);
 
-    const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      mailSubject
-    )}&body=${encodeURIComponent(mailBody)}`;
+    try {
+      const response = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
 
-    window.location.href = mailtoHref;
+      const data = await response.json();
 
-    setFeedback({
-      type: 'info',
-      text: `Direct form backend is not configured yet. Your email client should open to send this message to ${CONTACT_EMAIL}.`,
-    });
+      if (response.ok && data.success) {
+        setFeedback({
+          type: 'success',
+          text: data.message || 'Message sent successfully!',
+        });
+        setFormData(INITIAL_FORM);
+        setErrors({});
+      } else {
+        setFeedback({
+          type: 'error',
+          text: data.message || 'Something went wrong. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setFeedback({
+        type: 'error',
+        text: 'Failed to connect to the server. Please try again later.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -180,26 +196,52 @@ export default function Contact() {
               </div>
 
               <div className="form-submit-wrap">
-                <button type="submit" className="btn btn-primary btn-submit">
-                  <span>Send Message</span>
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-submit"
+                  disabled={isSubmitting}
+                >
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                   <Send size={17} aria-hidden="true" />
                 </button>
               </div>
-
-              {feedback && (
-                <div
-                  className={`form-feedback ${feedback.type}`}
-                  id="form-feedback"
-                  role="status"
-                  aria-live="polite"
-                >
-                  {feedback.text}
-                </div>
-              )}
             </form>
           </div>
         </div>
       </div>
+
+      {/* Floating Toast Notification */}
+      {feedback && (
+        <div
+          className={`toast-notification ${feedback.type}`}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="toast-icon">
+            {feedback.type === 'success' ? (
+              <CheckCircle2 size={20} />
+            ) : (
+              <AlertCircle size={20} />
+            )}
+          </div>
+
+          <div className="toast-content">
+            <strong>
+              {feedback.type === 'success' ? 'Success' : 'Error'}
+            </strong>
+            <span>{feedback.text}</span>
+          </div>
+
+          <button
+            type="button"
+            className="toast-close"
+            onClick={() => setFeedback(null)}
+            aria-label="Close notification"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
