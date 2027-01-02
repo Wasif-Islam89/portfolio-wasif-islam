@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import './SplashScreen.css';
 
 const PORTFOLIO_LETTERS = 'PORTFOLIO'.split('');
 
